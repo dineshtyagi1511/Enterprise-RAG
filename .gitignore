@@ -25,6 +25,8 @@ share/python-wheels/
 .installed.cfg
 *.egg
 MANIFEST
+seed\docs\noisy_data
+seed/docs/noisy_data
 
 # PyInstaller
 #   Usually these files are written by a python script from a template

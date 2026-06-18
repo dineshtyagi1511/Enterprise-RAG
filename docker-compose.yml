@@ -1,0 +1,52 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: enterprise-rag
+
+    ports:
+      - "8000:8000"
+
+    working_dir: /app
+
+    environment:
+      - PYTHONPATH=/app
+
+      # Supabase PostgreSQL
+      - DATABASE_URL=${DATABASE_URL}
+
+      # Qdrant Cloud
+      - QDRANT_URL=${QDRANT_URL}
+      - QDRANT_API_KEY=${QDRANT_API_KEY}
+
+      # Redis
+      - UPSTASH_REDIS_URL=${UPSTASH_REDIS_URL}
+      - UPSTASH_REDIS_TOKEN=${UPSTASH_REDIS_TOKEN}
+
+      # LLM
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+
+      # Search
+      - TAVILY_API_KEY=${TAVILY_API_KEY}
+
+      # Auth
+      - JWT_SECRET=${JWT_SECRET}
+
+      # Logging
+      - LOG_JSON=false
+      - LOG_LEVEL=INFO
+
+      # Self-RAG
+      - REFLECTION_MIN_SCORE=${REFLECTION_MIN_SCORE:-0.85}
+      - MAX_REFLECTION_RETRIES=${MAX_REFLECTION_RETRIES:-2}
+
+    volumes:
+      - ./app:/app/app
+      - ./scripts:/app/scripts
+      - ./seed:/app/seed
+
+    command: [ "python", "scripts/serve.py" ]
+
+    restart: unless-stopped
